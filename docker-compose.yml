@@ -1,0 +1,27 @@
+services:
+  cashbook:
+    container_name: cashbook
+    depends_on: 
+      - "cashbook_db"
+    image: dingdangdog/cashbook:latest
+    volumes:
+      - ./data:/app/data
+    environment:
+      DATABASE_URL: "postgresql://postgres:postgres@cashbook_db:5432/cashbook?schema=public" 
+      NUXT_DATA_PATH: "/app/data" 
+      NUXT_APP_URL: "http://127.0.0.1:9090" 
+      NUXT_AUTH_ORIGIN: "http://127.0.0.1:9090/api/auth"
+      NUXT_AUTH_SECRET: "auth_secret"
+      NUXT_ADMIN_USERNAME: "lazycat"
+      NUXT_ADMIN_PASSWORD: "9e1699608fec3d3a15a0aca1cddd35e03fd69a81dd07da32a3df33587094dcd3"
+    ports:
+      - 9090:9090 
+  cashbook_db:
+    container_name: cashbook_db
+    image: postgres
+    shm_size: 128mb
+    volumes:
+      - ./db:/var/lib/postgresql/data
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: cashbook
